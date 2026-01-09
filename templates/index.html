@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Prediksi Berita Hoax</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+
+  <!-- <body class="min-h-screen bg-gradient-to-b from-blue-900 via-blue-600 to-sky-400 flex items-center justify-center">
+
+    <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-xl">
+        <h1 class="text-2xl font-bold text-center text-gray-800 mb-6">
+            Prediksi Berita Hoax & Valid
+        </h1>
+
+        <form method="POST" class="space-y-4">
+            <textarea
+                name="text"
+                rows="6"
+                required
+                placeholder="Masukkan teks berita di sini..."
+                class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none resize-none"
+            >{{ text }}</textarea>
+
+            <button
+                type="submit"
+                class="w-full bg-indigo-600 text-white py-2 rounded-lg font-semibold hover:bg-indigo-700 transition"
+            >
+                Prediksi
+            </button>
+        </form>
+
+        {% if prediction %}
+        <div class="mt-6 text-center">
+            <p class="text-lg font-semibold">
+                Hasil Prediksi:
+                {% if prediction == 'valid' %}
+                    <span class="text-green-600">VALID</span>
+                {% else %}
+                    <span class="text-red-600">HOAX</span>
+                {% endif %}
+            </p>
+
+            {% if confidence %}
+            <p class="text-sm text-gray-600 mt-1">
+                Tingkat Kepercayaan: {{ confidence }}%
+            </p>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+</body> -->
+
+  <body>
+    <nav
+      class="fixed w-full bg-white text-black px-10 py-4 flex justify-between z-50"
+    >
+      <span class="font-bold text-xl">HoaxClassifier</span>
+      <div class="space-x-6">
+        <a href="#home">Beranda</a>
+        <a href="#about">About</a>
+        <a href="#model">Model</a>
+        <a href="#prediksi">Prediksi</a>
+      </div>
+    </nav>
+
+    <section
+      id="home"
+      class="h-screen bg-cover bg-center flex items-center justify-center text-center"
+      style="background-image: url('{{ url_for('static', filename='images/concept-fake-news.jpg') }}');"
+    >
+      <!-- <div class="p-10 rounded -mt-20">
+        <h1 class="text-white text-5xl font-bold mb-8">Hoax News Detection</h1>
+
+        <p class="text-white text-xl mb-10">
+          Membantumu melakukan klasifikasi berita hoax dengan mudah dan
+          informatif
+        </p>
+
+        <a
+          href="/detect"
+          class="inline-block bg-yellow-500 px-8 py-4 rounded-xl text-xl font-bold hover:bg-white hover:text-yellow-500 transition"
+        >
+          Mulai Sekarang
+        </a>
+      </div> -->
+    </section>
+
+    <section id="about" class="py-40 px-40 text-center">
+      <h2 class="text-4xl font-bold mb-10">Tentang Kami</h2>
+
+      <p class="text-black text-xl mb-10">
+        Website ini dibuat untuk memberikan solusi praktis bagi masyarakat dalam
+        menghadapi maraknya informasi hoax di media sosial dan platform berita
+        online. Dengan menggunakan teknologi machine learning, khususnya
+        Multinomial Naive Bayes, website ini mampu menganalisis teks berita dan
+        menentukan apakah konten tersebut tergolong hoax atau valid. Setiap
+        berita yang dimasukkan akan diproses melalui tahap preprocessing yang
+        mencakup penghapusan tag HTML, normalisasi teks, tokenisasi, penghapusan
+        stopwords, serta transformasi TF-IDF, sehingga model dapat memahami pola
+        kata secara lebih akurat. Hasil prediksi ditampilkan secara langsung
+        beserta tingkat kepercayaan model, sehingga pengguna dapat menilai
+        seberapa yakin sistem terhadap klasifikasi yang diberikan. Dengan adanya
+        platform ini, diharapkan masyarakat dapat lebih bijak dalam menyaring
+        informasi, mencegah penyebaran berita palsu, dan meningkatkan literasi
+        digital secara keseluruhan. Website ini juga menggunakan teknologi
+        Python, Flask, scikit-learn, dan TailwindCSS untuk menghadirkan
+        antarmuka yang responsif, cepat, dan mudah digunakan oleh siapa saja,
+        dari berbagai kalangan usia dan latar belakang.
+      </p>
+
+      <!-- <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-6 shadow rounded">
+          <img
+            src="{{ url_for('static', filename='images/accurate.png') }}"
+            class="w-16 h-16 mx-auto mb-4"
+            alt="Accurate"
+          />
+          <h3 class="font-bold text-xl mb-2">Deteksi Akurat</h3>
+          <p>
+            Sistem berbasis AI untuk deteksi penyakit tanaman jagung secara
+            akurat
+          </p>
+        </div>
+        <div class="p-6 shadow rounded">
+          <img
+            src="{{ url_for('static', filename='images/easy.png') }}"
+            class="w-16 h-16 mx-auto mb-4"
+            alt="Accurate"
+          />
+          <h3 class="font-bold text-xl mb-2">Mudah Digunakan</h3>
+          <p>Tinggal upload gambar lalu akan mendapat hasil secara langsung</p>
+        </div>
+        <div class="p-6 shadow rounded">
+          <img
+            src="{{ url_for('static', filename='images/informaiton.png') }}"
+            class="w-16 h-16 mx-auto mb-4"
+            alt="Accurate"
+          />
+          <h3 class="font-bold text-xl mb-2">Informasi yang membantu</h3>
+          <p>
+            Memberikan informasi yang menjelaskan dan memberikan tips untuk
+            mengatasinya
+          </p>
+        </div>
+      </div> -->
+    </section>
+
+    <section id="model" class="bg-gray-100 py-20 px-10">
+      <h2 class="text-4xl font-bold text-center mb-12">Model</h2>
+
+      <div
+        class="flex flex-col md:flex-row items-center justify-between gap-10 max-w-6xl mx-auto"
+      >
+        <!-- KIRI: Langkah Penggunaan -->
+        <div class="md:w-1/2">
+          <p class="text-black text-xl mb-10">
+            Berdasarkan pengujian pemilihan model dengan 5 algoritma ditemukan
+            algoritma terbaik adalah Multinomial Naive Bayes. Dengan akurasi
+            Accuracy: 87%, Recall: 98%, Precision: 81%
+          </p>
+        </div>
+
+        <!-- KANAN: VIDEO -->
+        <div class="md:w-1/2">
+          <div class="aspect-video rounded-lg overflow-hidden shadow-lg">
+            <div class="border p-6 rounded text-center">
+              <img
+                src="{{ url_for('static', filename='images/download (14).png') }}"
+                class="w-full h-full object-cover rounded mb-4 mx-auto"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prediksi" class="py-20 px-10 flex items-center justify-center">
+      <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-xl">
+        <h1 class="text-2xl font-bold text-center text-gray-800 mb-6">
+          Prediksi Berita Hoax & Valid
+        </h1>
+
+        <form method="POST" class="space-y-4" action="#prediksi">
+          <textarea
+            name="text"
+            rows="6"
+            required
+            placeholder="Masukkan teks berita di sini..."
+            class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none resize-none"
+          >
+{{ text }}</textarea
+          >
+
+          <button
+            type="submit"
+            class="w-full bg-indigo-600 text-white py-2 rounded-lg font-semibold hover:bg-indigo-700 transition"
+          >
+            Prediksi
+          </button>
+        </form>
+
+        {% if prediction %}
+        <div class="mt-6 text-center">
+          <p class="text-lg font-semibold">
+            Hasil Prediksi: {% if prediction == 'valid' %}
+            <span class="text-green-600">VALID</span>
+            {% else %}
+            <span class="text-red-600">HOAX</span>
+            {% endif %}
+          </p>
+
+          {% if confidence %}
+          <p class="text-sm text-gray-600 mt-1">
+            Tingkat Kepercayaan: {{ confidence }}%
+          </p>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-gray-900 text-white text-center py-6">
+      <p>&copy; 2025 Hoax News Classifier</p>
+    </footer>
+  </body>
+</html>
