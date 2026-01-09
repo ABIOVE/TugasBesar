@@ -3,8 +3,13 @@ import joblib
 
 app = Flask(__name__)
 
-# Load model pipeline (TF-IDF + Model)
-model = joblib.load("pipeline.pkl")
+import os
+import joblib
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "pipeline.pkl")
+
+model = joblib.load(MODEL_PATH)
 
 @app.route("/", methods=["GET", "POST"])
 def index():
@@ -34,5 +39,6 @@ def index():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
+
 
 
